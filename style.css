@@ -62,3 +62,68 @@ button:disabled {
     color: #aab2c0;
     cursor: not-allowed;
 }
+
+.hidden {
+    display: none;
+}
+
+#game-screen {
+    margin-top: 30px;
+}
+
+.game-info {
+    margin-bottom: 20px;
+}
+
+.game-info p {
+    margin: 8px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    width: min(80vw, 480px);
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 25px;
+    border: 4px solid #55d6a5;
+    background: #087b55;
+    gap: 2px;
+}
+
+.cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #15966b;
+    cursor: pointer;
+}
+
+.cell:hover {
+    background: #20aa7c;
+}
+
+.stone {
+    width: 78%;
+    height: 78%;
+    border-radius: 50%;
+}
+
+.black {
+    background: #151922;
+    border: 2px solid #05070a;
+}
+
+.white {
+    background: #ffffff;
+    border: 2px solid #d0d0d0;
+}
+
+.cell.valid-move {
+    outline: 3px solid #f5d76e;
+    outline-offset: -4px;
+}
+/* 単体反転で選択した石 */
+.cell.selected-stone {
+    outline: 4px solid #ff3333;
+    outline-offset: -4px;
+}

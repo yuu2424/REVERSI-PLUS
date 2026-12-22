@@ -12,11 +12,39 @@
         <h1>REVERSI<span>+</span></h1>
         <p>新しい戦略が生まれるオセロ</p>
 
-        <div class="menu">
+        <div class="menu" id="menu-screen">
             <button id="cpu-button">CPU対戦</button>
             <button id="local-button">2人対戦</button>
             <button id="online-button" disabled>オンライン対戦（準備中）</button>
         </div>
+
+        <section id="game-screen" class="hidden">
+            <div class="game-info">
+            <div class="ability-menu">
+                <button id="reverse-all-button">全体反転（残り１回）</button>
+                <button id="reverse-one-button">単体反転（残り３回）</button>
+                <p id="ability-message"></p>
+                <div id="confirm-one-area" class="hidden">
+                    <p>この石を反転しますか？</p>
+                    <button id="confirm-reverse-one">反転する</button>
+                    <button id="cancel-reverse-one">やめる</button>
+                </div>
+                <div id="confirm-area" class="hidden">
+                    <p>盤面のすべての石を反転しますか？</p>
+                    <button id="confirm-reverse-all">反転する</button>
+                    <button id="cancel-reverse-all">やめる</button>
+                </div>
+            </div>
+            <button id="pass-button">パスする</button>
+                <p>現在のターン：<span id="turn">黒</span></p>
+                <p>黒：<span id="black-count">2</span>　白：<span id="white-count">2</span></p>
+            </div>
+
+            <div id="board" class="board"></div>
+
+            <button id="restart-button">最初からやり直す</button>
+            <button id="back-button">メニューに戻る</button>
+        </section>
     </main>
 
     <script src="script.js"></script>
