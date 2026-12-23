@@ -29,6 +29,10 @@ let reverseOneUsed = {
 let reverseOneMode = false;
 let selectedStone = null;
 let abilityUsedThisTurn = false;
+let normalMoves = {
+    [BLACK]: 0,
+    [WHITE]: 0
+};
 
 const cancelReverseOneButton = document.getElementById("cancel-reverse-one-button");
 const abilityMessage = document.getElementById("ability-message");
@@ -65,6 +69,10 @@ restartButton.addEventListener("click",() => {
 // 全体反転
 reverseAllButton.addEventListener("click", () => {
     if (gameOver) return;
+    if (normalMoves[currentPlayer] < 3) {
+        alert(`あと${3 - normalMoves[currentPlayer]}ターン後に解禁`);
+        return;
+    }
     if (abilityUsedThisTurn) {
         alert("このターンはアビリティを使用済みです！");
         return;
@@ -131,6 +139,10 @@ cancelReverseOneConfirmButton.addEventListener("click", () => {
 // 単体反転
 reverseOneButton.addEventListener("click", () => {
     if (gameOver) return;
+    if (normalMoves[currentPlayer] < 3) {
+        alert(`あと${3 - normalMoves[currentPlayer]}ターン後に解禁`);
+        return;
+    }
     if (abilityUsedThisTurn) {
         alert("このターンはアビリティを使用済みです！");
         return;
@@ -178,6 +190,10 @@ function initializeGame() {
     board = Array.from({ length: 8 }, () => Array(8).fill(0));
     gameOver = false;
     currentPlayer = BLACK;
+    normalMoves = {
+        [BLACK]: 0,
+        [WHITE]: 0
+    };
     reverseAllUsed = {
         [BLACK]: false,
         [WHITE]: false
@@ -279,6 +295,7 @@ function drawBoard() {
 
                     // 石を置く
                     board[row][col] = currentPlayer;
+                    normalMoves[currentPlayer]++;
 
                     // 相手の石を裏返す
                     for (const [r, c] of flipped) {
@@ -373,15 +390,24 @@ function updateGameInfo() {
         gameOver ? "ゲーム終了" :
         currentPlayer === BLACK ? "黒の番" : "白の番";
 
+    // 特殊能力の解禁状態
+    const abilitiesUnlocked = normalMoves[currentPlayer] >=3;
+    const remainingMoves = Math.max(0, 3 - normalMoves[currentPlayer]);
+
     // 特殊能力の残り回数を表示
-    reverseAllButton.textContent =
-    `全体反転（残り${reverseAllUsed[currentPlayer] ? 0 : 1}回）`;
+    reverseAllButton.textContent = abilitiesUnlocked
+        ? `全体反転（残り${reverseAllUsed[currentPlayer] ? 0 : 1}回）`
+        : `全体反転（あと${remainingMoves}手で解禁）`;
 
-    reverseOneButton.textContent =
-    `単体反転（残り${reverseOneUsed[currentPlayer]}回）`;
+    reverseOneButton.textContent = abilitiesUnlocked
+        ? `単体反転（残り${reverseOneUsed[currentPlayer]}回）`
+        : `単体反転（あと${remainingMoves}手で解禁）`;
 
-    reverseAllButton.disabled = gameOver || reverseAllUsed[currentPlayer];
-    reverseOneButton.disabled = gameOver || reverseOneUsed[currentPlayer] <= 0;
+    reverseAllButton.disabled =
+        gameOver || !abilitiesUnlocked || reverseAllUsed[currentPlayer];
+
+    reverseOneButton.disabled =
+        gameOver || !abilitiesUnlocked || reverseOneUsed[currentPlayer] <= 0;
     passButton.disabled = gameOver;
 }
 
